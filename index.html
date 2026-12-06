@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clock</title>
+    <style>
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+body{
+        background-image: url('images.jfif');
+        height:100vh;
+        background-size: cover;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+     h1 {
+            color: #fff;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+        }
+        .clock {
+            display: flex;
+            gap: 15px;
+            position: relative;
+        }
+        .time-box {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(5px);
+            padding: 20px;
+            border-radius: 10px;
+            min-width: 100px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+        .time-box span:first-child {
+            display: block;
+            font-size: 3.5rem;
+            color: #fff;
+            font-weight: bold;
+        }
+        .time-box span:last-child {
+            display: block;
+            font-size: 0.9rem;
+            color: #ddd;
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+        #ampm {
+            background: #ff4757;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            height: fit-content;
+            align-self: flex-end;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>DIGITAL CLOCK</h1>
+
+    <div class="clock">
+        <div class="time-box">
+            <span id="hours">00</span>
+            <span>Hours</span>
+        </div>
+        <div class="time-box">
+            <span id="minutes">00</span>
+            <span>Minutes</span>
+        </div>
+        <div class="time-box">
+            <span id="seconds">00</span>
+            <span>Seconds</span>
+        </div>
+        <div id="ampm">AM</div>
+    </div>
+
+    <script>
+        // Fetching elements from the DOM
+        const hoursEl = document.getElementById("hours");
+        const minutesEl = document.getElementById("minutes");
+        const secondsEl = document.getElementById("seconds");
+        const ampmEl = document.getElementById("ampm");
+
+        function updateTime() {
+            // Fetching present date/time values
+            const now = new Date();
+            let hours = now.getHours();
+            let minutes = now.getMinutes();
+            let seconds = now.getSeconds();
+            let ampm = "AM";
+
+            // 24-hour to 12-hour clock conversion logic [00:04:09]
+            if (hours >= 12) {
+                ampm = "PM";
+                if (hours > 12) {
+                    hours = hours - 12;
+                }
+            }
+            if (hours === 0) {
+                hours = 12; // Handle midnight edge case
+            }
+
+            // Instructor Challenge Solution [00:06:24]: Adding zero-padding for single digits
+            hours = hours < 10 ? "0" + hours : hours;
+            minutes = minutes < 10 ? "0" + minutes : minutes;
+            seconds = seconds < 10 ? "0" + seconds : seconds;
+
+            // Updating inner HTML text content
+            hoursEl.innerText = hours;
+            minutesEl.innerText = minutes;
+            secondsEl.innerText = seconds;
+            ampmEl.innerText = ampm;
+
+            // Recursive function call timing loop [00:05:51]
+            setTimeout(updateTime, 1000);
+        }
+
+        // Initialize the clock immediately
+        updateTime();
+    </script>
+</body>
+</html>
